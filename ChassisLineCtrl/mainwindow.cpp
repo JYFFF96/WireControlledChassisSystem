@@ -7,6 +7,8 @@
 #include <QFileDialog>
 #include <QDesktopServices>
 #include <QProcess>
+#include <QGridLayout>
+#include <QVBoxLayout>
 #include <QBoxLayout>
 
 static bool sending = false;
@@ -49,13 +51,7 @@ MainWindow::~MainWindow()
     if (m_canIoThread)
     {
         m_canIoThread->quit();
-        m_canIoThread->wait();
-    }
-    delete ui;
-}
-
-
-void MainWindow::initUI()
+        m_void MainWindow::initUI()
 {
     // 设备启动 做同步变化
     m_comboGroups = {
@@ -91,28 +87,55 @@ void MainWindow::initUI()
     connect(ui->btn_connectDev_biaoding, &QPushButton::clicked,
             this, &MainWindow::onAnyConnectButtonClicked);
 
-    // 最大化时，左侧主内容区的纵向剩余空间不应被分摊到各个功能模块之间。
-    // 将模块设为 Preferred，并把多余空间统一放到内容末尾，避免模块间出现大块空白。
-    if (QBoxLayout *contentLayout = qobject_cast<QBoxLayout *>(ui->widget_3->layout()))
+    // 将灯光控制区移动到左侧主面板的垂直布局中，紧跟底盘仪表。
+    // 原界面把灯光控制单独放在 gridLayout_2 的第二行，最大化时第一行
+    // 会先占据大部分高度，导致仪表与灯光之间出现大块空白。
+    QGridLayout *pageLayout = qobject_cast<QGridLayout *>(ui->page_GUICtrl->layout());
+    QVBoxLayout *mainPanelLayout = qobject_cast<QVBoxLayout *>(ui->widget_3->layout());
+    if (pageLayout && mainPanelLayout)
     {
-        for (int i = 0; i < contentLayout->count(); ++i)
+        pageLayout->removeWidget(ui->widget_6);
+        pageLayout->removeWidget(ui->wgt_connet);
+        pageLayout->addWidget(ui->wgt_connet, 0, 0, 2, 1);
+        mainPanelLayout->addWidget(ui->widget_6);
+
+        // 清除此前动态添加的 stretch，避免额外占用纵向空间。
+        for (int i = mainPanelLayout->count() - 1; i >= 0; --i)
         {
-            if (QWidget *section = contentLayout->itemAt(i)->widget())
+            QLayoutItem *item = mainPanelLayout->itemAt(i);
+            if (item && item->spacerItem())
             {
-                QSizePolicy policy = section->sizePolicy();
-                policy.setVerticalPolicy(QSizePolicy::Preferred);
-                section->setSizePolicy(policy);
+                delete mainPanelLayout->takeAt(i);
             }
         }
-        contentLayout->addStretch(1);
+        if (QVBoxLayout *containerLayout =
+                qobject_cast<QVBoxLayout *>(ui->wgt_connet->layout()))
+        {
+            for (int i = containerLayout->count() - 1; i >= 0; --i)
+            {
+                QLayoutItem *item = containerLayout->itemAt(i);
+                if (item && item->spacerItem())
+                    delete containerLayout->takeAt(i);
+            }
+        }
+
+        ui->wgt_connet->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+        ui->widget_3->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+        pageLayout->setAlignment(ui->wgt_connet, Qt::AlignTop);
     }
 
-    if (QBoxLayout *containerLayout = qobject_cast<QBoxLayout *>(ui->wgt_connet->layout()))
+    // 左侧功能分区保持内容所需高度，不随最大化窗口无限纵向拉伸。
+    const QList<QWidget *> leftSections = {
+        ui->widget_2, ui->widget_7, ui->widget_10,
+        ui->widget, ui->widget_cmdCtrl, ui->widget_6
+    };
+    for (QWidget *section : leftSections)
     {
-        QSizePolicy policy = ui->widget_3->sizePolicy();
-        policy.setVerticalPolicy(QSizePolicy::Preferred);
-        ui->widget_3->setSizePolicy(policy);
-        containerLayout->addStretch(1);
+        if (!section)
+            continue;
+        QSizePolicy policy = section->sizePolicy();
+        policy.setVerticalPolicy(QSizePolicy::Maximum);
+        section->setSizePolicy(policy);
     }
 
     // 仪表卡片横向继续平分空间，纵向保持适中高度，避免最大化时表盘被拉长。
@@ -130,6 +153,10 @@ void MainWindow::initUI()
         policy.setHorizontalPolicy(QSizePolicy::Expanding);
         policy.setVerticalPolicy(QSizePolicy::Preferred);
         card->setSizePolicy(policy);
+        card->setMaximumHeight(240);
+    }
+}
+
         card->setMaximumHeight(240);
     }
 }
