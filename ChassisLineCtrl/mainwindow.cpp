@@ -7,6 +7,7 @@
 #include <QFileDialog>
 #include <QDesktopServices>
 #include <QProcess>
+#include <QBoxLayout>
 
 static bool sending = false;
 MainWindow::MainWindow(QWidget *parent)
@@ -92,7 +93,7 @@ void MainWindow::initUI()
 
     // 最大化时，左侧主内容区的纵向剩余空间不应被分摊到各个功能模块之间。
     // 将模块设为 Preferred，并把多余空间统一放到内容末尾，避免模块间出现大块空白。
-    if (QLayout *contentLayout = ui->widget_3->layout())
+    if (QBoxLayout *contentLayout = qobject_cast<QBoxLayout *>(ui->widget_3->layout()))
     {
         for (int i = 0; i < contentLayout->count(); ++i)
         {
@@ -106,7 +107,7 @@ void MainWindow::initUI()
         contentLayout->addStretch(1);
     }
 
-    if (QLayout *containerLayout = ui->wgt_connet->layout())
+    if (QBoxLayout *containerLayout = qobject_cast<QBoxLayout *>(ui->wgt_connet->layout()))
     {
         QSizePolicy policy = ui->widget_3->sizePolicy();
         policy.setVerticalPolicy(QSizePolicy::Preferred);
