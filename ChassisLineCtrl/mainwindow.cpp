@@ -7,8 +7,6 @@
 #include <QFileDialog>
 #include <QDesktopServices>
 #include <QProcess>
-#include <QVBoxLayout>
-#include <QSizePolicy>
 
 static bool sending = false;
 MainWindow::MainWindow(QWidget *parent)
@@ -58,42 +56,6 @@ MainWindow::~MainWindow()
 
 void MainWindow::initUI()
 {
-    // 最大化时，左侧各功能分区不再平均拉伸到整个屏幕高度。
-    // 分区保持 sizeHint 高度，额外空间留在底部；右侧报文区继续扩展。
-    const auto keepSectionAtNaturalHeight = [this](const char *objectName)
-    {
-        if (QWidget *section = findChild<QWidget *>(QString::fromLatin1(objectName)))
-        {
-            QSizePolicy policy = section->sizePolicy();
-            policy.setVerticalPolicy(QSizePolicy::Maximum);
-            section->setSizePolicy(policy);
-        }
-    };
-
-    // 界面控制页：设备、电池、工作模式、挡位和仪表区。
-    const char *mainSections[] = {
-        "widget_2", "widget_7", "widget_10", "widget", "widget_cmdCtrl"
-    };
-    for (const char *name : mainSections)
-        keepSectionAtNaturalHeight(name);
-
-    if (QVBoxLayout *layout = findChild<QVBoxLayout *>("verticalLayout_3"))
-    {
-        layout->addStretch(1);
-    }
-
-    // 线控模式页使用相同策略，避免最大化后左侧各分区被纵向拉开。
-    const char *commandSections[] = {
-        "widget_5", "widget_19", "widget_biaoding", "widget_cmdCtrl6"
-    };
-    for (const char *name : commandSections)
-        keepSectionAtNaturalHeight(name);
-
-    if (QVBoxLayout *layout = findChild<QVBoxLayout *>("verticalLayout_4"))
-    {
-        layout->addStretch(1);
-    }
-
     // 设备启动 做同步变化
     m_comboGroups = {
         {ui->comboBox_devType, ui->comboBox_devType_cmdCtrl, ui->comboBox_devType_biaoding},
