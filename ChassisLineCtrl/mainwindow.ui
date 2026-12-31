@@ -117,7 +117,7 @@
        <number>1</number>
       </property>
       <widget class="QWidget" name="page_GUICtrl">
-       <layout class="QGridLayout" name="gridLayout_2" rowstretch="4,1" columnstretch="1,1">
+       <layout class="QGridLayout" name="gridLayout_2" rowstretch="1,0" columnstretch="1,1">
         <item row="0" column="0">
          <widget class="QWidget" name="wgt_connet" native="true">
           <property name="enabled">
@@ -732,7 +732,7 @@
        </layout>
       </widget>
       <widget class="QWidget" name="page_cmdCtrl">
-       <layout class="QGridLayout" name="gridLayout_5" rowstretch="4,1" columnstretch="1,1">
+       <layout class="QGridLayout" name="gridLayout_5" rowstretch="1,0" columnstretch="1,1">
         <item row="0" column="0">
          <widget class="QWidget" name="widget_4" native="true">
           <layout class="QVBoxLayout" name="verticalLayout_4">
