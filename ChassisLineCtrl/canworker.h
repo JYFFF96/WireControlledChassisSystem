@@ -67,6 +67,10 @@ private:
     bool m_opened = false;
     bool m_receiving = false;
 
+    // 0x24B LightStatCnt：协议启用，4-bit 范围 0~15。
+    bool m_hasLastLightStatCnt = false;
+    quint8 m_lastLightStatCnt = 0;
+
     QTimer *m_heartTimer = nullptr;
     QTimer *m_pollTimer = nullptr;
 
