@@ -1,0 +1,36 @@
+<RCC>
+    <qresource prefix="/">
+        <file>images/brake_light_color.png</file>
+        <file>images/brake_light_gray.png</file>
+        <file>images/hazard_light_color.png</file>
+        <file>images/hazard_light_gray.png</file>
+        <file>images/high_beam_color.png</file>
+        <file>images/high_beam_gray.png</file>
+        <file>images/horn_color.png</file>
+        <file>images/horn_gray.png</file>
+        <file>images/low_beam_color.png</file>
+        <file>images/low_beam_gray.png</file>
+        <file>images/parking_light_color.png</file>
+        <file>images/parking_light_gray.png</file>
+        <file>images/turn_left_color.png</file>
+        <file>images/turn_left_gray.png</file>
+        <file>images/turn_right_color.png</file>
+        <file>images/turn_right_gray.png</file>
+        <file>images/Top_button_ default.png</file>
+        <file>images/Top_button_cancel.png</file>
+        <file>images/Top_button_checked.png</file>
+        <file>images/logo.ico</file>
+        <file>images/logo.png</file>
+        <file>images/top.png</file>
+        <file>style.qss</file>
+        <file>images/btn_gear_checked.png</file>
+        <file>images/btn_gear_default.png</file>
+        <file>images/btn_gear_hover.png</file>
+        <file>images/wgt_gear.png</file>
+        <file>images/combobox_background.png</file>
+        <file>images/combobox_down.png</file>
+        <file>images/wgt_background.png</file>
+        <file>images/littleTitle.png</file>
+        <file>images/steer.png</file>
+    </qresource>
+</RCC>

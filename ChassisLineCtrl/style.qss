@@ -1,0 +1,108 @@
+QWidget #centralwidget{
+    background-color: #F0F2F5;
+}
+
+QWidget #wgt_top {
+    border-image: url(:/images/top.png);
+}
+
+QWidget #wgt_gear,#wgt_gear_cmdCtrl, #wgt_gear_biaoding {
+    border-image: url(:/images/wgt_gear.png);
+}
+
+QWidget #wgt_speed,#wgt_zdxc, #wgt_steeringWheel, #wgt_speed_cmdCtrl, #wgt_zdxc_cmdCtrl, #wgt_steeringWheel_cmdCtrl, #wgt_speed_biaoding, #wgt_zdxc_biaoding, #wgt_steeringWheel_biaoding {
+    border-image: url(:/images/wgt_background.png);
+}
+
+SteeringWheelWithSlider {
+    border-image: url(:/images/wgt_background.png) 0 0 0 0 stretch stretch;
+}
+
+GaugeWithSlider {
+    border-image: url(:/images/wgt_background.png) 0 0 0 0 stretch stretch;
+}
+
+LightItemWidget {
+border-image: url(:/images/wgt_background.png) 0 0 0 0 stretch stretch;
+}
+
+/* 默认状态 */
+#pushButton_P, #pushButton_P_cmdCtrl, #pushButton_P_biaoding,
+#pushButton_R, #pushButton_R_cmdCtrl, #pushButton_R_biaoding,
+#pushButton_N, #pushButton_N_cmdCtrl, #pushButton_N_biaoding,
+#pushButton_D, #pushButton_D_cmdCtrl, #pushButton_D_biaoding {
+    border: none;
+    color: #808080;
+    border-image: url(:/images/btn_gear_default.png);
+}
+
+/* hover（未选中） */
+#pushButton_P:hover:!checked,
+#pushButton_P_cmdCtrl:hover:!checked,
+#pushButton_P_biaoding:hover:!checked,
+#pushButton_R:hover:!checked,
+#pushButton_R_cmdCtrl:hover:!checked,
+#pushButton_R_biaoding:hover:!checked,
+#pushButton_N:hover:!checked,
+#pushButton_N_cmdCtrl:hover:!checked,
+#pushButton_N_biaoding:hover:!checked,
+#pushButton_D:hover:!checked,
+#pushButton_D_cmdCtrl:hover:!checked,
+#pushButton_D_biaoding:hover:!checked {
+    color: #808080;
+    border-image: url(:/images/btn_gear_hover.png);
+}
+
+/* 选中 */
+#pushButton_P:checked,
+#pushButton_P_cmdCtrl:checked,
+#pushButton_P_biaoding:checked,
+#pushButton_R:checked,
+#pushButton_R_cmdCtrl:checked,
+#pushButton_R_biaoding:checked,
+#pushButton_N:checked,
+#pushButton_N_cmdCtrl:checked,
+#pushButton_N_biaoding:checked,
+#pushButton_D:checked,
+#pushButton_D_cmdCtrl:checked,
+#pushButton_D_biaoding:checked {
+    color: white;
+    border-image: url(:/images/btn_gear_checked.png);
+}
+
+QComboBox {
+    border: none;
+    padding: 2px 25px 2px 8px;   /* 右边留空间给箭头 */
+    border-image: url(:/images/combobox_background.png) 0 0 0 0 stretch stretch;
+}
+
+/* 下拉按钮区域 */
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 20px;
+    border-image: url(:/images/combobox_background.png);
+}
+
+/* 下拉箭头 */
+QComboBox::down-arrow {
+    image: url(:/images/combobox_down.png);
+    width: 12px;
+    height: 12px;
+}
+
+/* hover 效果（可选） */
+QComboBox:hover {
+    border-image: url(:/images/combobox_background.png);
+}
+
+/* 点击时（可选） */
+QComboBox:on {
+    border-image: url(:/images/combobox_background.png);
+}
+
+QLineEdit {
+    border: none;
+    padding: 2px 25px 2px 8px;   /* 右边留空间给箭头 */
+    border-image: url(:/images/combobox_background.png) 0 0 0 0 stretch stretch;
+}

@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='utf-8'?>
+<AppConfig>
+    <AppTitle>线控底盘故障设置软件</AppTitle>
+    <Commands>
+        <ResetFrame>#ID:3;R:1,2,3,4,5;RS:0,0,0,0,0;$ID:4;R:1,2,3,4,5;RS:0,0,0,0,0;$ID:5;R:1,2,3,4;RS:0,0,0,0;$ID:6;R:1,2,3,4;RS:0,0,0,0;$ID:7;R:1,2,3,4;RS:0,0,0,0;%</ResetFrame>
+    </Commands>
+    <Navigation>
+        <Item id="vcu" name="整车控制器VCU" pageType="fault" />
+        <Item id="bms" name="电池管理系统BMS" pageType="fault" />
+        <Item id="mcu" name="线控驱动系统MCU" pageType="fault" />
+        <Item id="ehb" name="线控制动系统EHB" pageType="fault" />
+        <Item id="swb" name="线控转向系统SWB" pageType="fault" />
+        <Item id="log" name="操作日志" pageType="log" />
+    </Navigation>
+    <FaultPages>
+        <Page id="vcu" title="整车控制器VCU">
+            <Section title="电源系统故障设置">
+                <Fault text="VCU整车控制器常电121-短路" key="vcu.power.001" clickable="true" boardId="5" relayIndex="3" groupId="B5_R3" line="2" faultType="short" />
+                <Fault text="VCU整车控制器常电121-断路" key="vcu.power.002" clickable="true" boardId="5" relayIndex="3" groupId="B5_R3" line="2" faultType="open" />
+                <Fault text="VCU整车控制器常电121-虚接" key="vcu.power.003" clickable="true" boardId="5" relayIndex="3" groupId="B5_R3" line="2" faultType="loose" />
+                <Fault text="VCU整车控制器常电42-短路" key="vcu.power.004" clickable="true" boardId="5" relayIndex="4" groupId="B5_R4" line="1" faultType="short" />
+                <Fault text="VCU整车控制器常电42-断路" key="vcu.power.005" clickable="true" boardId="5" relayIndex="4" groupId="B5_R4" line="1" faultType="open" />
+                <Fault text="VCU整车控制器常电42-虚接" key="vcu.power.006" clickable="true" boardId="5" relayIndex="4" groupId="B5_R4" line="1" faultType="loose" />
+                <Fault text="VCU整车控制器常电4-短路" key="vcu.power.007" clickable="true" boardId="5" relayIndex="4" groupId="B5_R4" line="2" faultType="short" />
+                <Fault text="VCU整车控制器常电4-断路" key="vcu.power.008" clickable="true" boardId="5" relayIndex="4" groupId="B5_R4" line="2" faultType="open" />
+                <Fault text="VCU整车控制器常电4-虚接" key="vcu.power.009" clickable="true" boardId="5" relayIndex="4" groupId="B5_R4" line="2" faultType="loose" />
+            </Section>
+            <Section title="通信系统故障设置">
+                <Fault text="VCU整车控制器CAN-H-短路" key="vcu.comm.001" clickable="true" boardId="3" relayIndex="5" groupId="B3_R5" line="1" faultType="short" />
+                <Fault text="VCU整车控制器CAN-H-断路" key="vcu.comm.002" clickable="true" boardId="3" relayIndex="5" groupId="B3_R5" line="1" faultType="open" />
+                <Fault text="VCU整车控制器CAN-H-虚接" key="vcu.comm.003" clickable="true" boardId="3" relayIndex="5" groupId="B3_R5" line="1" faultType="loose" />
+                <Fault text="VCU整车控制器CAN-L-短路" key="vcu.comm.004" clickable="true" boardId="3" relayIndex="5" groupId="B3_R5" line="2" faultType="short" />
+                <Fault text="VCU整车控制器CAN-L-断路" key="vcu.comm.005" clickable="true" boardId="3" relayIndex="5" groupId="B3_R5" line="2" faultType="open" />
+                <Fault text="VCU整车控制器CAN-L-虚接" key="vcu.comm.006" clickable="true" boardId="3" relayIndex="5" groupId="B3_R5" line="2" faultType="loose" />
+            </Section>
+        </Page>
+        <Page id="bms" title="电池管理系统BMS">
+            <Section title="电源系统故障设置">
+                <Fault text="预充接触器控制-短路" key="bms.power.001" clickable="true" boardId="5" relayIndex="2" groupId="B5_R2" line="2" faultType="short" />
+                <Fault text="预充接触器控制-断路" key="bms.power.002" clickable="true" boardId="5" relayIndex="2" groupId="B5_R2" line="2" faultType="open" />
+                <Fault text="预充接触器控制-虚接" key="bms.power.003" clickable="true" boardId="5" relayIndex="2" groupId="B5_R2" line="2" faultType="loose" />
+                <Fault text="主正接触器控制-短路" key="bms.power.004" clickable="true" boardId="5" relayIndex="3" groupId="B5_R3" line="1" faultType="short" />
+                <Fault text="主正接触器控制-断路" key="bms.power.005" clickable="true" boardId="5" relayIndex="3" groupId="B5_R3" line="1" faultType="open" />
+                <Fault text="主正接触器控制-虚接" key="bms.power.006" clickable="true" boardId="5" relayIndex="3" groupId="B5_R3" line="1" faultType="loose" />
+            </Section>
+            <Section title="通信系统故障设置">
+                <Fault text="BMS动力电池CAN-H-短路" key="bms.comm.001" clickable="true" boardId="3" relayIndex="4" groupId="B3_R4" line="1" faultType="short" />
+                <Fault text="BMS动力电池CAN-H-断路" key="bms.comm.002" clickable="true" boardId="3" relayIndex="4" groupId="B3_R4" line="1" faultType="open" />
+                <Fault text="BMS动力电池CAN-H-虚接" key="bms.comm.003" clickable="true" boardId="3" relayIndex="4" groupId="B3_R4" line="1" faultType="loose" />
+                <Fault text="BMS动力电池CAN-L-短路" key="bms.comm.004" clickable="true" boardId="3" relayIndex="4" groupId="B3_R4" line="2" faultType="short" />
+                <Fault text="BMS动力电池CAN-L-断路" key="bms.comm.005" clickable="true" boardId="3" relayIndex="4" groupId="B3_R4" line="2" faultType="open" />
+                <Fault text="BMS动力电池CAN-L-虚接" key="bms.comm.006" clickable="true" boardId="3" relayIndex="4" groupId="B3_R4" line="2" faultType="loose" />
+            </Section>
+        </Page>
+        <Page id="mcu" title="线控驱动系统MCU">
+            <Section title="电源系统故障设置">
+                <Fault text="霍尔传感器5V电源正极-短路" key="mcu.power.001" clickable="true" boardId="7" relayIndex="4" groupId="B7_R4" line="1" faultType="short" />
+                <Fault text="霍尔传感器5V电源正极-断路" key="mcu.power.002" clickable="true" boardId="7" relayIndex="4" groupId="B7_R4" line="1" faultType="open" />
+                <Fault text="霍尔传感器5V电源正极-虚接" key="mcu.power.003" clickable="true" boardId="7" relayIndex="4" groupId="B7_R4" line="1" faultType="loose" />
+                <Fault text="霍尔传感器5V电源负极-短路" key="mcu.power.004" clickable="true" boardId="7" relayIndex="4" groupId="B7_R4" line="2" faultType="short" />
+                <Fault text="霍尔传感器5V电源负极-断路" key="mcu.power.005" clickable="true" boardId="7" relayIndex="4" groupId="B7_R4" line="2" faultType="open" />
+                <Fault text="霍尔传感器5V电源负极-虚接" key="mcu.power.006" clickable="true" boardId="7" relayIndex="4" groupId="B7_R4" line="2" faultType="loose" />
+            </Section>
+            <Section title="通信系统故障设置">
+                <Fault text="驱动电机控制器CAN-H-短路" key="mcu.comm.001" clickable="true" boardId="3" relayIndex="3" groupId="B3_R3" line="2" faultType="short" />
+                <Fault text="驱动电机控制器CAN-H-断路" key="mcu.comm.002" clickable="true" boardId="3" relayIndex="3" groupId="B3_R3" line="2" faultType="open" />
+                <Fault text="驱动电机控制器CAN-H-虚接" key="mcu.comm.003" clickable="true" boardId="3" relayIndex="3" groupId="B3_R3" line="2" faultType="loose" />
+                <Fault text="驱动电机控制器CAN-L-短路" key="mcu.comm.004" clickable="true" boardId="3" relayIndex="3" groupId="B3_R3" line="1" faultType="short" />
+                <Fault text="驱动电机控制器CAN-L-断路" key="mcu.comm.005" clickable="true" boardId="3" relayIndex="3" groupId="B3_R3" line="1" faultType="open" />
+                <Fault text="驱动电机控制器CAN-L-虚接" key="mcu.comm.006" clickable="true" boardId="3" relayIndex="3" groupId="B3_R3" line="1" faultType="loose" />
+                <Fault text="霍尔传感器SIN信号-短路" key="mcu.comm.007" clickable="true" boardId="6" relayIndex="1" groupId="B6_R1" line="1" faultType="short" />
+                <Fault text="霍尔传感器SIN信号-断路" key="mcu.comm.008" clickable="true" boardId="6" relayIndex="1" groupId="B6_R1" line="1" faultType="open" />
+                <Fault text="霍尔传感器SIN信号-虚接" key="mcu.comm.009" clickable="true" boardId="6" relayIndex="1" groupId="B6_R1" line="1" faultType="loose" />
+                <Fault text="霍尔传感器COS信号-短路" key="mcu.comm.010" clickable="true" boardId="6" relayIndex="1" groupId="B6_R1" line="2" faultType="short" />
+                <Fault text="霍尔传感器COS信号-断路" key="mcu.comm.011" clickable="true" boardId="6" relayIndex="1" groupId="B6_R1" line="2" faultType="open" />
+                <Fault text="霍尔传感器COS信号-虚接" key="mcu.comm.012" clickable="true" boardId="6" relayIndex="1" groupId="B6_R1" line="2" faultType="loose" />
+            </Section>
+        </Page>
+        <Page id="ehb" title="线控制动系统EHB">
+            <Section title="电源系统故障设置">
+                <Fault text="电子制动控制器12V唤醒电源-短路" key="ehb.power.001" clickable="true" boardId="6" relayIndex="4" groupId="B6_R4" line="2" faultType="short" />
+                <Fault text="电子制动控制器12V唤醒电源-断路" key="ehb.power.002" clickable="true" boardId="6" relayIndex="4" groupId="B6_R4" line="2" faultType="open" />
+                <Fault text="电子制动控制器12V唤醒电源-虚接" key="ehb.power.003" clickable="true" boardId="6" relayIndex="4" groupId="B6_R4" line="2" faultType="loose" />
+                <Fault text="制动压力传感器5V正极-短路" key="ehb.power.004" clickable="true" boardId="5" relayIndex="2" groupId="B5_R2" line="1" faultType="short" />
+                <Fault text="制动压力传感器5V正极-断路" key="ehb.power.005" clickable="true" boardId="5" relayIndex="2" groupId="B5_R2" line="1" faultType="open" />
+                <Fault text="制动压力传感器5V正极-虚接" key="ehb.power.006" clickable="true" boardId="5" relayIndex="2" groupId="B5_R2" line="1" faultType="loose" />
+                <Fault text="制动压力传感器5V负极-短路" key="ehb.power.007" clickable="true" boardId="5" relayIndex="1" groupId="B5_R1" line="1" faultType="short" />
+                <Fault text="制动压力传感器5V负极-断路" key="ehb.power.008" clickable="true" boardId="5" relayIndex="1" groupId="B5_R1" line="1" faultType="open" />
+                <Fault text="制动压力传感器5V负极-虚接" key="ehb.power.009" clickable="true" boardId="5" relayIndex="1" groupId="B5_R1" line="1" faultType="loose" />
+            </Section>
+            <Section title="通信系统故障设置">
+                <Fault text="电子制动控制器CAN-H-短路" key="ehb.comm.001" clickable="true" boardId="3" relayIndex="2" groupId="B3_R2" line="1" faultType="short" />
+                <Fault text="电子制动控制器CAN-H-断路" key="ehb.comm.002" clickable="true" boardId="3" relayIndex="2" groupId="B3_R2" line="1" faultType="open" />
+                <Fault text="电子制动控制器CAN-H-虚接" key="ehb.comm.003" clickable="true" boardId="3" relayIndex="2" groupId="B3_R2" line="1" faultType="loose" />
+                <Fault text="电子制动控制器CAN-L-短路" key="ehb.comm.004" clickable="true" boardId="3" relayIndex="2" groupId="B3_R2" line="2" faultType="short" />
+                <Fault text="电子制动控制器CAN-L-断路" key="ehb.comm.005" clickable="true" boardId="3" relayIndex="2" groupId="B3_R2" line="2" faultType="open" />
+                <Fault text="电子制动控制器CAN-L-虚接" key="ehb.comm.006" clickable="true" boardId="3" relayIndex="2" groupId="B3_R2" line="2" faultType="loose" />
+                <Fault text="制动压力传感器信号-短路" key="ehb.comm.007" clickable="true" boardId="5" relayIndex="1" groupId="B5_R1" line="2" faultType="short" />
+                <Fault text="制动压力传感器信号-断路" key="ehb.comm.008" clickable="true" boardId="5" relayIndex="1" groupId="B5_R1" line="2" faultType="open" />
+                <Fault text="制动压力传感器信号-虚接" key="ehb.comm.009" clickable="true" boardId="5" relayIndex="1" groupId="B5_R1" line="2" faultType="loose" />
+            </Section>
+        </Page>
+        <Page id="swb" title="线控转向系统SWB">
+            <Section title="电源系统故障设置">
+                <Fault text="扭矩转角传感器5V正极-短路" key="swb.power.001" clickable="true" boardId="6" relayIndex="3" groupId="B6_R3" line="2" faultType="short" />
+                <Fault text="扭矩转角传感器5V正极-断路" key="swb.power.002" clickable="true" boardId="6" relayIndex="3" groupId="B6_R3" line="2" faultType="open" />
+                <Fault text="扭矩转角传感器5V正极-虚接" key="swb.power.003" clickable="true" boardId="6" relayIndex="3" groupId="B6_R3" line="2" faultType="loose" />
+                <Fault text="扭矩转角传感器5V负极-短路" key="swb.power.004" clickable="true" boardId="6" relayIndex="3" groupId="B6_R3" line="1" faultType="short" />
+                <Fault text="扭矩转角传感器5V负极-断路" key="swb.power.005" clickable="true" boardId="6" relayIndex="3" groupId="B6_R3" line="1" faultType="open" />
+                <Fault text="扭矩转角传感器5V负极-虚接" key="swb.power.006" clickable="true" boardId="6" relayIndex="3" groupId="B6_R3" line="1" faultType="loose" />
+                <Fault text="电动转向控制器12V唤醒电源-短路" key="swb.power.007" clickable="true" boardId="6" relayIndex="4" groupId="B6_R4" line="1" faultType="short" />
+                <Fault text="电动转向控制器12V唤醒电源-断路" key="swb.power.008" clickable="true" boardId="6" relayIndex="4" groupId="B6_R4" line="1" faultType="open" />
+                <Fault text="电动转向控制器12V唤醒电源-虚接" key="swb.power.009" clickable="true" boardId="6" relayIndex="4" groupId="B6_R4" line="1" faultType="loose" />
+            </Section>
+            <Section title="通信系统故障设置">
+                <Fault text="电动转向控制器CAN-H-短路" key="swb.comm.001" clickable="true" boardId="3" relayIndex="1" groupId="B3_R1" line="2" faultType="short" />
+                <Fault text="电动转向控制器CAN-H-断路" key="swb.comm.002" clickable="true" boardId="3" relayIndex="1" groupId="B3_R1" line="2" faultType="open" />
+                <Fault text="电动转向控制器CAN-H-虚接" key="swb.comm.003" clickable="true" boardId="3" relayIndex="1" groupId="B3_R1" line="2" faultType="loose" />
+                <Fault text="电动转向控制器CAN-L-短路" key="swb.comm.004" clickable="true" boardId="3" relayIndex="1" groupId="B3_R1" line="1" faultType="short" />
+                <Fault text="电动转向控制器CAN-L-断路" key="swb.comm.005" clickable="true" boardId="3" relayIndex="1" groupId="B3_R1" line="1" faultType="open" />
+                <Fault text="电动转向控制器CAN-L-虚接" key="swb.comm.006" clickable="true" boardId="3" relayIndex="1" groupId="B3_R1" line="1" faultType="loose" />
+                <Fault text="扭矩转角传感器主扭矩信号-短路" key="swb.comm.007" clickable="true" boardId="6" relayIndex="2" groupId="B6_R2" line="1" faultType="short" />
+                <Fault text="扭矩转角传感器主扭矩信号-断路" key="swb.comm.008" clickable="true" boardId="6" relayIndex="2" groupId="B6_R2" line="1" faultType="open" />
+                <Fault text="扭矩转角传感器主扭矩信号-虚接" key="swb.comm.009" clickable="true" boardId="6" relayIndex="2" groupId="B6_R2" line="1" faultType="loose" />
+                <Fault text="扭矩转角传感器转角信号-短路" key="swb.comm.010" clickable="true" boardId="6" relayIndex="2" groupId="B6_R2" line="2" faultType="short" />
+                <Fault text="扭矩转角传感器转角信号-断路" key="swb.comm.011" clickable="true" boardId="6" relayIndex="2" groupId="B6_R2" line="2" faultType="open" />
+                <Fault text="扭矩转角传感器转角信号-虚接" key="swb.comm.012" clickable="true" boardId="6" relayIndex="2" groupId="B6_R2" line="2" faultType="loose" />
+            </Section>
+        </Page>
+    </FaultPages>
+</AppConfig>
