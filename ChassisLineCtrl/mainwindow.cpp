@@ -141,6 +141,86 @@ void MainWindow::initUI()
         card->setSizePolicy(policy);
         card->setMaximumHeight(QWIDGETSIZE_MAX);
     }
+
+    // 线控模式页：将灯光状态区并入左侧主控制列，避免独立占据第二行。
+    QGridLayout *cmdPageLayout =
+            qobject_cast<QGridLayout *>(ui->page_cmdCtrl->layout());
+    QVBoxLayout *cmdLeftLayout =
+            qobject_cast<QVBoxLayout *>(ui->widget_4->layout());
+    if (cmdPageLayout && cmdLeftLayout)
+    {
+        cmdPageLayout->removeWidget(ui->widget_cmdCtrl8);
+        cmdPageLayout->removeWidget(ui->widget_4);
+        cmdPageLayout->addWidget(ui->widget_4, 0, 0, 2, 1);
+        cmdLeftLayout->addWidget(ui->widget_cmdCtrl8);
+
+        ui->widget_4->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+        ui->widget_cmdCtrl8->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+
+        QWidget *cmdDashboardSection = ui->wgt_steeringWheel_cmdCtrl;
+        while (cmdDashboardSection &&
+               cmdDashboardSection->parentWidget() != ui->widget_4)
+            cmdDashboardSection = cmdDashboardSection->parentWidget();
+
+        const int dashboardIndex = cmdDashboardSection
+                ? cmdLeftLayout->indexOf(cmdDashboardSection) : -1;
+        const int lightsIndex = cmdLeftLayout->indexOf(ui->widget_cmdCtrl8);
+        if (dashboardIndex >= 0)
+            cmdLeftLayout->setStretch(dashboardIndex, 3);
+        if (lightsIndex >= 0)
+            cmdLeftLayout->setStretch(lightsIndex, 2);
+    }
+
+    // 线控系统标定页：顶部仪表/数据区与底部转向标定区共同利用窗口高度。
+    QGridLayout *calibrationPageLayout =
+            qobject_cast<QGridLayout *>(ui->page_biaoding->layout());
+    QVBoxLayout *calibrationLeftLayout =
+            qobject_cast<QVBoxLayout *>(ui->widget_8->layout());
+    if (calibrationPageLayout)
+    {
+        calibrationPageLayout->setRowStretch(0, 3);
+        calibrationPageLayout->setRowStretch(1, 2);
+
+        ui->widget_8->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+        ui->wgt_dataShow_biaoding->setSizePolicy(
+                    QSizePolicy::Expanding, QSizePolicy::Expanding);
+        ui->widget_cmdCtrl5->setSizePolicy(
+                    QSizePolicy::Expanding, QSizePolicy::Expanding);
+    }
+    if (calibrationLeftLayout)
+    {
+        ui->wgt_connet_biaoding->setSizePolicy(
+                    QSizePolicy::Expanding, QSizePolicy::Preferred);
+        ui->widget_cmdCtrl0->setSizePolicy(
+                    QSizePolicy::Expanding, QSizePolicy::Expanding);
+
+        const int connectionIndex =
+                calibrationLeftLayout->indexOf(ui->wgt_connet_biaoding);
+        const int dashboardIndex =
+                calibrationLeftLayout->indexOf(ui->widget_cmdCtrl0);
+        if (connectionIndex >= 0)
+            calibrationLeftLayout->setStretch(connectionIndex, 0);
+        if (dashboardIndex >= 0)
+            calibrationLeftLayout->setStretch(dashboardIndex, 1);
+    }
+
+    // 三个页面的仪表卡片统一允许纵向扩展，防止最大化后仪表仍停留在固定高度。
+    const QList<QWidget *> allDashboardCards = {
+        ui->wgt_steeringWheel, ui->wgt_zdxc, ui->wgt_speed,
+        ui->wgt_steeringWheel_cmdCtrl, ui->wgt_zdxc_cmdCtrl, ui->wgt_speed_cmdCtrl,
+        ui->wgt_steeringWheel_biaoding, ui->wgt_zdxc_biaoding, ui->wgt_speed_biaoding
+    };
+    for (QWidget *card : allDashboardCards)
+    {
+        if (!card)
+            continue;
+
+        QSizePolicy policy = card->sizePolicy();
+        policy.setHorizontalPolicy(QSizePolicy::Expanding);
+        policy.setVerticalPolicy(QSizePolicy::Expanding);
+        card->setSizePolicy(policy);
+        card->setMaximumHeight(QWIDGETSIZE_MAX);
+    }
 }
 
 void MainWindow::initTittleBar()
