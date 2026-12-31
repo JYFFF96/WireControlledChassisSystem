@@ -172,10 +172,11 @@ struct BrkCtrlCmd
 
 struct LightCtrlCmd
 {
-    quint8 turnLightCtrl;
-    quint8 beamLightCtrl;
-    quint8 hornCtrl = 0; // 0:关 1:开
+    quint8 turnLightCtrl = 0; // 0:全关 1:左转 2:右转 3:双闪
+    quint8 beamLightCtrl = 0; // 0:全关 1:近光灯 2:远光灯
+    quint8 hornCtrl = 0;       // 0:关 1:开
 
+    // 0x14A 协议中 CNT/CKS 均标记为“未启用”，保持为 0。
     quint8 cnt = 0;
     quint8 cks = 0;
 };
