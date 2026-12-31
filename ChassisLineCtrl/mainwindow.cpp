@@ -98,8 +98,21 @@ void MainWindow::initTittleBar()
     this->setWindowFlags(Qt::FramelessWindowHint); // 隐藏标题栏
     // this->setAttribute(Qt::WA_TranslucentBackground);
     initPageButtons();
-    QHBoxLayout *layout = new QHBoxLayout(ui->wgt_top);
+
+    // 顶部导航栏使用 .ui 中已经存在的布局。
+    // 原实现又创建了一个 QHBoxLayout 并嵌套到旧布局中，容易造成
+    // 顶部区域 sizeHint 异常，在高分辨率/高 DPI 屏幕上出现大块留白。
+    ui->wgt_top->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    ui->wgt_top->setMinimumHeight(52);
+    ui->wgt_top->setMaximumHeight(60);
+
+    QHBoxLayout *layout = qobject_cast<QHBoxLayout *>(ui->wgt_top->layout());
+    if (!layout) {
+        layout = new QHBoxLayout(ui->wgt_top);
+    }
+    layout->setContentsMargins(10, 4, 0, 4);
     layout->setSpacing(5);
+
     minButton = new QToolButton(ui->wgt_top);
     maxButton = new QToolButton(ui->wgt_top);
     closeButton = new QToolButton(ui->wgt_top);
@@ -149,10 +162,11 @@ void MainWindow::initTittleBar()
         }
     });
     connect(closeButton, &QToolButton::clicked, this, &QMainWindow::close);
+    // .ui 中的水平弹簧会把窗口控制按钮推到最右侧。
+    // 直接添加到原布局，避免重复嵌套布局。
     layout->addWidget(minButton);
     layout->addWidget(maxButton);
     layout->addWidget(closeButton);
-    ui->wgt_top->layout()->addItem(layout);
 }
 
 void MainWindow::initPageButtons()
