@@ -130,37 +130,55 @@ void MainWindow::initUI()
         pageLayout->setAlignment(ui->wgt_connet, Qt::AlignTop);
     }
 
-    // 左侧功能分区保持内容所需高度，不随最大化窗口无限纵向拉伸。
-    const QList<QWidget *> leftSections = {
-        ui->widget_2, ui->widget_7, ui->widget_10,
-        ui->widget, ui->widget_cmdCtrl, ui->widget_6
-    };
-    for (QWidget *section : leftSections)
+    // 最大化时让左侧控制区充分利用可用高度：
+    // 上方设备/电池/模式/挡位保持自然高度，剩余空间分配给底盘仪表和灯光卡片。
+    if (mainPanelLayout)
     {
-        if (!section)
-            continue;
-        QSizePolicy policy = section->sizePolicy();
-        policy.setVerticalPolicy(QSizePolicy::Maximum);
-        section->setSizePolicy(policy);
+        ui->widget_3->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+        ui->wgt_connet->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+
+        // widget_cmdCtrl 是底盘仪表区，widget_6 是灯光控制区。
+        // 采用 3:2 的纵向伸展比例，避免空白全部堆积在底部。
+        const int dashboardIndex = mainPanelLayout->indexOf(ui->widget_cmdCtrl);
+        const int lightIndex = mainPanelLayout->indexOf(ui->widget_6);
+        if (dashboardIndex >= 0)
+            mainPanelLayout->setStretch(dashboardIndex, 3);
+        if (lightIndex >= 0)
+            mainPanelLayout->setStretch(lightIndex, 2);
+
+        const QList<QWidget *> fixedSections = {
+            ui->widget_2, ui->widget_7, ui->widget_10, ui->widget
+        };
+        for (QWidget *section : fixedSections)
+        {
+            if (!section)
+                continue;
+            QSizePolicy policy = section->sizePolicy();
+            policy.setVerticalPolicy(QSizePolicy::Preferred);
+            section->setSizePolicy(policy);
+        }
     }
 
-    // 仪表卡片横向继续平分空间，纵向保持适中高度，避免最大化时表盘被拉长。
+    // 三个仪表横向平分；纵向允许随底盘控制区域增长，不再设置 240px 上限。
     const QList<QWidget *> dashboardCards = {
-        ui->wgt_steeringWheel,
-        ui->wgt_zdxc,
-        ui->wgt_speed
+        ui->wgt_steeringWheel, ui->wgt_zdxc, ui->wgt_speed
     };
     for (QWidget *card : dashboardCards)
     {
         if (!card)
             continue;
-
         QSizePolicy policy = card->sizePolicy();
         policy.setHorizontalPolicy(QSizePolicy::Expanding);
-        policy.setVerticalPolicy(QSizePolicy::Preferred);
+        policy.setVerticalPolicy(QSizePolicy::Expanding);
         card->setSizePolicy(policy);
-        card->setMaximumHeight(240);
+        card->setMaximumHeight(QWIDGETSIZE_MAX);
     }
+
+    // 灯光卡片同样允许纵向扩展，和仪表区共同填充左侧高度。
+    if (ui->widget_cmdCtrl)
+        ui->widget_cmdCtrl->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    if (ui->widget_6)
+        ui->widget_6->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 }
 
 void MainWindow::initTittleBar()
