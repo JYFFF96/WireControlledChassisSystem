@@ -82,6 +82,10 @@ void CANWorker::startReceive()
     if (m_receiving)
         return;
 
+    // 每次重新开始接收时重新建立 0x24B 计数器基准。
+    m_hasLastLightStatCnt = false;
+    m_lastLightStatCnt = 0;
+
     m_receiving = true;
     m_pollTimer->start();
 }
@@ -247,6 +251,38 @@ void CANWorker::onPollTimeout()
         }
         case 0x24B:
         {
+            // LightStat 报文长度为 8 Byte；长度不足时不解析，避免把默认值当成有效状态。
+            if (frame.DataLen < 8)
+            {
+                qWarning() << QStringLiteral("[CAN] 0x24B 灯光状态报文长度错误，实际长度:")
+                           << frame.DataLen;
+                break;
+            }
+
+            // 协议：LightStatCnt 位于 Byte6，启用，取值范围 0~15；按 4-bit 循环递增。
+            // LightStatCks 位于 Byte7，但协议标记为“未启用”，因此不做校验。
+            const quint8 currentCnt = frame.Data[6];
+            if (currentCnt > 0x0F)
+            {
+                qWarning() << QStringLiteral("[CAN] 0x24B 灯光状态 CNT 超出协议范围 0~15，实际值:")
+                           << currentCnt;
+            }
+            else
+            {
+                if (m_hasLastLightStatCnt)
+                {
+                    const quint8 expectedCnt = static_cast<quint8>((m_lastLightStatCnt + 1) & 0x0F);
+                    if (currentCnt != expectedCnt)
+                    {
+                        qWarning() << QStringLiteral("[CAN] 0x24B 灯光状态 CNT 不连续，期望:")
+                                   << expectedCnt << QStringLiteral("实际:") << currentCnt;
+                    }
+                }
+
+                m_lastLightStatCnt = currentCnt;
+                m_hasLastLightStatCnt = true;
+            }
+
             LightStat stat = parseLightStat(frame);
             emit lightStatUpdated(stat);
             emit frameItemReady(makeLightStatFrameItem(frame, stat));
