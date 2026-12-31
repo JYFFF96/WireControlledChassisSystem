@@ -187,6 +187,54 @@ void MainWindow::initUI()
         ui->widget_cmdCtrl5->setSizePolicy(
                     QSizePolicy::Expanding, QSizePolicy::Expanding);
     }
+
+    // 标定页统一为与另外两个页面相同的左右分栏：
+    // 左侧放车辆控制与标定操作，右侧数据区贯穿整个页面高度。
+    if (calibrationPageLayout)
+    {
+        QWidget *calibrationControls = new QWidget(ui->page_biaoding);
+        calibrationControls->setObjectName("calibrationControlsPanel");
+        calibrationControls->setSizePolicy(
+                    QSizePolicy::Expanding, QSizePolicy::Expanding);
+
+        QGridLayout *controlsLayout = new QGridLayout(calibrationControls);
+        controlsLayout->setContentsMargins(0, 0, 0, 0);
+        controlsLayout->setHorizontalSpacing(6);
+        controlsLayout->setVerticalSpacing(6);
+
+        calibrationPageLayout->removeWidget(ui->widget_8);
+        calibrationPageLayout->removeWidget(ui->wgt_dataShow_biaoding);
+        calibrationPageLayout->removeWidget(ui->widget_cmdCtrl5);
+        calibrationPageLayout->removeWidget(ui->widget_biaoding0);
+        calibrationPageLayout->removeWidget(ui->widget_biaoding1);
+
+        controlsLayout->addWidget(ui->widget_cmdCtrl5, 0, 0);
+        controlsLayout->addWidget(ui->widget_biaoding0, 0, 1);
+        controlsLayout->addWidget(ui->widget_biaoding1, 1, 0, 1, 2);
+        controlsLayout->setColumnStretch(0, 1);
+        controlsLayout->setColumnStretch(1, 1);
+        controlsLayout->setRowStretch(0, 1);
+        controlsLayout->setRowStretch(1, 1);
+
+        calibrationPageLayout->addWidget(ui->widget_8, 0, 0);
+        calibrationPageLayout->addWidget(calibrationControls, 1, 0);
+        calibrationPageLayout->addWidget(ui->wgt_dataShow_biaoding, 0, 1, 2, 1);
+        calibrationPageLayout->setColumnStretch(0, 1);
+        calibrationPageLayout->setColumnStretch(1, 1);
+        calibrationPageLayout->setRowStretch(0, 3);
+        calibrationPageLayout->setRowStretch(1, 2);
+
+        ui->widget_8->setSizePolicy(
+                    QSizePolicy::Expanding, QSizePolicy::Expanding);
+        ui->wgt_dataShow_biaoding->setSizePolicy(
+                    QSizePolicy::Expanding, QSizePolicy::Expanding);
+        ui->widget_cmdCtrl5->setSizePolicy(
+                    QSizePolicy::Expanding, QSizePolicy::Expanding);
+        ui->widget_biaoding0->setSizePolicy(
+                    QSizePolicy::Expanding, QSizePolicy::Expanding);
+        ui->widget_biaoding1->setSizePolicy(
+                    QSizePolicy::Expanding, QSizePolicy::Expanding);
+    }
     if (calibrationLeftLayout)
     {
         ui->wgt_connet_biaoding->setSizePolicy(
