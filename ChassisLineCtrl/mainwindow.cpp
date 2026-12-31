@@ -51,7 +51,13 @@ MainWindow::~MainWindow()
     if (m_canIoThread)
     {
         m_canIoThread->quit();
-        m_void MainWindow::initUI()
+        m_canIoThread->wait();
+    }
+
+    delete ui;
+}
+
+void MainWindow::initUI()
 {
     // 设备启动 做同步变化
     m_comboGroups = {
@@ -153,10 +159,6 @@ MainWindow::~MainWindow()
         policy.setHorizontalPolicy(QSizePolicy::Expanding);
         policy.setVerticalPolicy(QSizePolicy::Preferred);
         card->setSizePolicy(policy);
-        card->setMaximumHeight(240);
-    }
-}
-
         card->setMaximumHeight(240);
     }
 }
