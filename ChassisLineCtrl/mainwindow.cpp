@@ -56,29 +56,6 @@ MainWindow::~MainWindow()
 
 void MainWindow::initUI()
 {
-    // 底盘仪表卡片只需要保持适中的纵向尺寸。
-    // 最大化窗口时不允许三个自定义控件跟随整行高度无限拉伸；
-    // 横向仍然 Expanding，继续平分左侧可用宽度。
-    const QList<QWidget *> dashboardCards = {
-        ui->wgt_steeringWheel,
-        ui->wgt_zdxc,
-        ui->wgt_speed,
-        ui->wgt_steeringWheel_cmdCtrl,
-        ui->wgt_zdxc_cmdCtrl,
-        ui->wgt_speed_cmdCtrl
-    };
-    for (QWidget *card : dashboardCards)
-    {
-        if (!card)
-            continue;
-
-        QSizePolicy policy = card->sizePolicy();
-        policy.setHorizontalPolicy(QSizePolicy::Expanding);
-        policy.setVerticalPolicy(QSizePolicy::Preferred);
-        card->setSizePolicy(policy);
-        card->setMaximumHeight(240);
-    }
-
     // 设备启动 做同步变化
     m_comboGroups = {
         {ui->comboBox_devType, ui->comboBox_devType_cmdCtrl, ui->comboBox_devType_biaoding},
@@ -112,6 +89,48 @@ void MainWindow::initUI()
 
     connect(ui->btn_connectDev_biaoding, &QPushButton::clicked,
             this, &MainWindow::onAnyConnectButtonClicked);
+
+    // 最大化时，左侧主内容区的纵向剩余空间不应被分摊到各个功能模块之间。
+    // 将模块设为 Preferred，并把多余空间统一放到内容末尾，避免模块间出现大块空白。
+    if (QLayout *contentLayout = ui->widget_3->layout())
+    {
+        for (int i = 0; i < contentLayout->count(); ++i)
+        {
+            if (QWidget *section = contentLayout->itemAt(i)->widget())
+            {
+                QSizePolicy policy = section->sizePolicy();
+                policy.setVerticalPolicy(QSizePolicy::Preferred);
+                section->setSizePolicy(policy);
+            }
+        }
+        contentLayout->addStretch(1);
+    }
+
+    if (QLayout *containerLayout = ui->wgt_connet->layout())
+    {
+        QSizePolicy policy = ui->widget_3->sizePolicy();
+        policy.setVerticalPolicy(QSizePolicy::Preferred);
+        ui->widget_3->setSizePolicy(policy);
+        containerLayout->addStretch(1);
+    }
+
+    // 仪表卡片横向继续平分空间，纵向保持适中高度，避免最大化时表盘被拉长。
+    const QList<QWidget *> dashboardCards = {
+        ui->wgt_steeringWheel,
+        ui->wgt_zdxc,
+        ui->wgt_speed
+    };
+    for (QWidget *card : dashboardCards)
+    {
+        if (!card)
+            continue;
+
+        QSizePolicy policy = card->sizePolicy();
+        policy.setHorizontalPolicy(QSizePolicy::Expanding);
+        policy.setVerticalPolicy(QSizePolicy::Preferred);
+        card->setSizePolicy(policy);
+        card->setMaximumHeight(240);
+    }
 }
 
 void MainWindow::initTittleBar()
